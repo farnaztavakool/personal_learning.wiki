@@ -125,6 +125,7 @@ localCurrency is defined by the user account and is not of a concern
 
 description is an optional parameter usually defined by the user, or when we want to capture specific detailed information to display to the user.
 ## **Trade Types**
+```javascript
 export enum Trade {
 
 `  `Buy = "buy",
@@ -172,11 +173,12 @@ export enum Trade {
 `  `MarginFee = "marginFee", // CFD, margin, futures etc fee
 
 }
+```
 
 Usually, a trade would be a buy or sell. If a user transfers funds into an exchange that is a deposit, with withdrawal being outgoing transfers. There are additional transaction types that have various tax implications. Refer to <https://cryptotaxcalculator.io/guides/crypto-tax-australia> for now.
 ## **Transaction Record**
 Once the algorithm parses the transaction, it will go through a series of transformations before being normalized into a singular transaction record, with all prices in the user's local currency.
-
+```javascript
 export type TransactionRecord = {
 
 `  `id: string;
@@ -204,6 +206,7 @@ export type TransactionRecord = {
 `  `description?: string; // optional description for the transaction record
 
 };
+```
 
 Notice how there is only a single currency in the record. In the case of crypto to crypto transactions, we will create two entries for both sides of the trades. In the case of crypto to crypto transactions where the fee is in a third cryptocurrency, we will create three transactions. 
 ## **Inventory Methods**
