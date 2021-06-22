@@ -1,0 +1,1 @@
+## used this website to convert word to markdown https://products.aspose.app/words/conversion/word-to-md
