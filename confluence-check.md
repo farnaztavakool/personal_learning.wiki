@@ -16,7 +16,7 @@ In example 1, the user has sold BCH to AUD. The format is already in the user's 
 In example 2, user has sold GAS for TRX. There is no reference to AUD or any other fiat value. We need to decide what is the most reliable cryptocurrency (some cryptocurrencies are not liquid and their price information is not very accurate), get the rate of that cryptocurrency at the time of the transaction (or as close as possible) and then record this price in the app. Fortunately, the core algorithm mostly handles this for us.
 ## **Adding a new import data source:**
 When adding support for a new data source we must specify the mapping of the ad-hoc exchange to the entry point of the core algorithm, the TransactionEntry
-
+```javascript
 export type TransactionEntry = {
 
 `  `id: string;
@@ -48,7 +48,7 @@ export type TransactionEntry = {
 `  `quotePrice?: number; // quotePrice for 1 baseQuantity e.g. \*10,000\* for 1 BTC
 
 `  `description?: string; // optional description for the transaction
-
+```
 };
 ### **ID**
 If id is not available we generate a “hash” of the row to form the id, so that the id is consistent given the same row input (that way we can identify duplicates between CSV files, e.g. if you import the CSV again at a later date where there are new and old trades). You can think of a hash as a compression of the row.
